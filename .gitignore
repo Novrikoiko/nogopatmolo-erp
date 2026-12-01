@@ -1,0 +1,22 @@
+# Kredensial lokal (berisi password database)
+config/db.local.php
+
+# Bahan laporan tidak ikut repo (dikumpulkan terpisah)
+laporan/
+
+# Arsip
+*.zip
+*.rar
+*.7z
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Log & cache
+*.log
