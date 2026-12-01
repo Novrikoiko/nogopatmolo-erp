@@ -1,6 +1,6 @@
 -- =====================================================================
 -- 03_perbaikan_data.sql — memperbaiki nilai yang salah ketik di data contoh
--- Jalankan: psql -U postgres -d nogopatmolo_data -f sql/03_perbaikan_data.sql
+-- Jalankan: psql -U postgres -d erp_reparasi -f sql/03_perbaikan_data.sql
 -- =====================================================================
 
 BEGIN;

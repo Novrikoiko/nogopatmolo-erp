@@ -1,6 +1,6 @@
 -- =====================================================================
 -- 01_auth.sql — Tabel login aplikasi (bukan bagian skema Fase 3)
--- Jalankan sekali: psql -U postgres -d nogopatmolo_data -f sql/01_auth.sql
+-- Jalankan sekali: psql -U postgres -d erp_reparasi -f sql/01_auth.sql
 -- =====================================================================
 
 CREATE TABLE IF NOT EXISTS public.pengguna (
