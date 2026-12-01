@@ -7,7 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-const APP_NAME = 'Nogopatmolo ERP';
+const APP_NAME = 'ERP Reparasi Kapal';
 
 /** Escape HTML. Wajib untuk setiap nilai dari DB/user yang dicetak. */
 function e($v): string

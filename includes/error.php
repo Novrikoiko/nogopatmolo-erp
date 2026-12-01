@@ -14,7 +14,7 @@ function abort_page(int $code, string $judul, string $pesan): never
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($judul) ?> · <?= defined('APP_NAME') ? APP_NAME : 'Nogopatmolo ERP' ?></title>
+<title><?= e($judul) ?> · <?= defined('APP_NAME') ? APP_NAME : 'ERP Reparasi Kapal' ?></title>
 <link rel="stylesheet" href="<?= function_exists('url') ? url('assets/css/app.css') : '/assets/css/app.css' ?>">
 <script>
   try {

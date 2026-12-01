@@ -31,7 +31,7 @@ foreach (nav_groups() as $group => $links) {
     <div class="brand">
       <div class="brand__mark">N</div>
       <div>
-        <div class="brand__name">Nogopatmolo</div>
+        <div class="brand__name">Reparasi Kapal</div>
         <div class="brand__sub">ERP Reparasi Kapal</div>
       </div>
     </div>
