@@ -36,13 +36,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     <div class="brand">
       <div class="brand__mark">N</div>
       <div>
-        <div class="brand__name">Reparasi Kapal</div>
+        <div class="brand__name">Nogopatmolo</div>
         <div class="brand__sub">ERP Reparasi Kapal</div>
       </div>
     </div>
 
     <h2>Masuk ke sistem</h2>
-    <p class="sub">Sistem penentuan Harga Pokok Produksi (HPP) reparasi kapal.</p>
+    <p class="sub">Sistem penentuan HPP reparasi kapal PT Nogopatmolo.</p>
 
     <?php if ($error): ?>
       <div class="alert alert--error"><?= e($error) ?></div>

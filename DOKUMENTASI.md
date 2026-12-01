@@ -1,4 +1,4 @@
-# ERP Reparasi Kapal
+# Nogopatmolo ERP
 
 Dokumentasi singkat: proses bisnis, fitur CRUD, dan cara menjalankan aplikasi.
 
@@ -175,16 +175,16 @@ Bila PostgreSQL Anda memakai user atau port berbeda, ubah juga `DB_USER`,
 
 ```
 set PGPASSWORD=password-anda
-psql -U postgres -c "CREATE DATABASE erp_reparasi;"
+psql -U postgres -c "CREATE DATABASE nogopatmolo_data;"
 ```
 
 Lalu jalankan keempat file SQL **berurutan**:
 
 ```
-psql -U postgres -d erp_reparasi -f sql/00_skema.sql
-psql -U postgres -d erp_reparasi -f sql/01_auth.sql
-psql -U postgres -d erp_reparasi -f sql/02_seed.sql
-psql -U postgres -d erp_reparasi -f sql/03_perbaikan_data.sql
+psql -U postgres -d nogopatmolo_data -f sql/00_skema.sql
+psql -U postgres -d nogopatmolo_data -f sql/01_auth.sql
+psql -U postgres -d nogopatmolo_data -f sql/02_seed.sql
+psql -U postgres -d nogopatmolo_data -f sql/03_perbaikan_data.sql
 ```
 
 | File | Isi |
@@ -232,7 +232,7 @@ kesesuaian angka HPP dengan transaksi). Semua baris harus berstatus **OK**.
 |---|---|---|
 | `could not find driver` | Ekstensi `pdo_pgsql` belum aktif | Aktifkan di `php.ini`: hapus `;` pada `extension=pdo_pgsql` dan `extension=pgsql`, lalu restart server |
 | `password authentication failed` | `DB_PASS` salah | Periksa `config/db.local.php` |
-| `database "erp_reparasi" does not exist` | Database belum dibuat | Ulangi Langkah 3 |
+| `database "nogopatmolo_data" does not exist` | Database belum dibuat | Ulangi Langkah 3 |
 | `relation "proyek" does not exist` | `00_skema.sql` belum dijalankan | Jalankan berurutan dari `00_skema.sql` |
 | Halaman tanpa CSS | `BASE_URL` tidak sesuai | Sesuaikan di `config/db.php` |
 | Login selalu gagal | Tabel `pengguna` kosong | Jalankan `01_auth.sql` lalu `02_seed.sql` |

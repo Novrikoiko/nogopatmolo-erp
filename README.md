@@ -1,4 +1,4 @@
-# ERP Reparasi Kapal
+# Nogopatmolo ERP
 
 Aplikasi web pencatatan reparasi kapal sekaligus penentuan **Harga Pokok Produksi
 (HPP)** dan penerbitan tagihannya. PHP polos + PDO PostgreSQL, tanpa framework
@@ -25,11 +25,11 @@ cd nogopatmolo-erp
 copy config\db.local.example.php config\db.local.php   # isi password PostgreSQL
 
 set PGPASSWORD=password-anda
-psql -U postgres -c "CREATE DATABASE erp_reparasi;"
-psql -U postgres -d erp_reparasi -f sql/00_skema.sql
-psql -U postgres -d erp_reparasi -f sql/01_auth.sql
-psql -U postgres -d erp_reparasi -f sql/02_seed.sql
-psql -U postgres -d erp_reparasi -f sql/03_perbaikan_data.sql
+psql -U postgres -c "CREATE DATABASE nogopatmolo_data;"
+psql -U postgres -d nogopatmolo_data -f sql/00_skema.sql
+psql -U postgres -d nogopatmolo_data -f sql/01_auth.sql
+psql -U postgres -d nogopatmolo_data -f sql/02_seed.sql
+psql -U postgres -d nogopatmolo_data -f sql/03_perbaikan_data.sql
 
 php -S localhost:8000 -t .
 ```

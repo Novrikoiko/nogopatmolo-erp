@@ -11,7 +11,7 @@ require_once __DIR__ . '/db.local.php';
 
 const DB_HOST = '127.0.0.1';
 const DB_PORT = '5432';
-const DB_NAME = 'erp_reparasi';
+const DB_NAME = 'nogopatmolo_data';
 const DB_USER = 'postgres';
 
 /**

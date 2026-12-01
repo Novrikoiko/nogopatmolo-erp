@@ -1,7 +1,7 @@
 -- =====================================================================
 -- 02_seed.sql — Data contoh untuk demo & pengujian 9 Mission Objective
 -- Jalankan setelah 01_auth.sql
---   psql -U postgres -d erp_reparasi -f sql/02_seed.sql
+--   psql -U postgres -d nogopatmolo_data -f sql/02_seed.sql
 -- Aman dijalankan ulang: diawali TRUNCATE ... RESTART IDENTITY CASCADE.
 -- =====================================================================
 

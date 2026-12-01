@@ -8,11 +8,11 @@
 -- 01_auth.sql (tabel autentikasi tambahan di luar rancangan awal).
 --
 -- Urutan setup lengkap:
---   1. CREATE DATABASE erp_reparasi;
---   2. psql -d erp_reparasi -f sql/00_skema.sql
---   3. psql -d erp_reparasi -f sql/01_auth.sql
---   4. psql -d erp_reparasi -f sql/02_seed.sql
---   5. psql -d erp_reparasi -f sql/03_perbaikan_data.sql
+--   1. CREATE DATABASE nogopatmolo_data;
+--   2. psql -d nogopatmolo_data -f sql/00_skema.sql
+--   3. psql -d nogopatmolo_data -f sql/01_auth.sql
+--   4. psql -d nogopatmolo_data -f sql/02_seed.sql
+--   5. psql -d nogopatmolo_data -f sql/03_perbaikan_data.sql
 -- =====================================================================
 
 BEGIN;
