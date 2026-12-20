@@ -18,7 +18,10 @@ crud_run([
     ],
     'fields' => [
         ['name' => 'nama_pemasok', 'label' => 'Nama Pemasok', 'required' => true, 'maxlength' => 100],
-        ['name' => 'telepon', 'label' => 'Telepon', 'maxlength' => 20],
+        ['name' => 'telepon', 'label' => 'Telepon', 'maxlength' => 20,
+         'pattern' => '^(?:\+?[0-9]|\([0-9])[0-9 ()\-]*$', 'validate' => 'telepon_valid',
+         'error' => 'Telepon harus 8-15 digit dan hanya boleh berisi angka, spasi, +, tanda hubung, atau tanda kurung.',
+         'hint' => 'Contoh: 0411-321456 atau +62 812-3456-7890.'],
         ['name' => 'alamat', 'label' => 'Alamat', 'type' => 'textarea', 'maxlength' => 200],
     ],
 ]);

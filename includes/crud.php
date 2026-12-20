@@ -77,6 +77,7 @@ function crud_input_html(array $f, $value): string
     if (!empty($f['maxlength'])) $extra .= ' maxlength="' . (int)$f['maxlength'] . '"';
     if (!empty($f['step']))      $extra .= ' step="' . e($f['step']) . '"';
     if (isset($f['min']))        $extra .= ' min="' . e($f['min']) . '"';
+    if (!empty($f['pattern']))   $extra .= ' pattern="' . e($f['pattern']) . '" title="' . e($f['error'] ?? '') . '"';
 
     return '<input id="' . e($id) . '" name="' . e($name) . '" type="' . e($type) . '"'
         . ' value="' . e($val) . '"' . $req . $extra . '>';
@@ -131,8 +132,17 @@ function crud_run(array $cfg): never
                 $data[$name] = null;
                 continue;
             }
+            if (isset($f['validate']) && !$f['validate']($raw)) {
+                $errors[] = $f['error'] ?? ($f['label'] . ' tidak valid.');
+                continue;
+            }
             if ($type === 'number') {
-                $data[$name] = (float)str_replace(',', '.', $raw);
+                $angka = input_num($name, NAN);
+                if (!is_finite($angka)) {
+                    $errors[] = $f['label'] . ' harus berupa angka.';
+                    continue;
+                }
+                $data[$name] = $angka;
             } else {
                 $data[$name] = $raw;
             }

@@ -61,6 +61,10 @@ sql/             00_skema, 01_auth, 02_seed, 03_perbaikan_data
 - Stok hanya berubah lewat penerimaan dan pengeluaran barang, masing-masing dalam
   satu transaksi database dengan penguncian baris.
 - Semua form POST memakai token CSRF; seluruh output di-escape.
+- Nomor telepon customer dan pemasok wajib 8-15 digit; hanya angka, spasi, `+`,
+  tanda hubung, dan tanda kurung yang diterima.
+- Jumlah dan nominal menerima angka desimal (koma atau titik), disimpan hingga
+  dua angka di belakang koma, dan tidak dibulatkan diam-diam saat ditampilkan.
 
 ## Batasan
 

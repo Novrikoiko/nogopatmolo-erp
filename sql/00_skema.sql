@@ -309,18 +309,6 @@ ALTER SEQUENCE public.pembelian_id_pembelian_seq OWNED BY public.pembelian.id_pe
 
 
 --
--- Name: pengguna_id_pengguna_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.pengguna_id_pengguna_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
 --
 -- Name: persediaan; Type: TABLE; Schema: public; Owner: -
 --

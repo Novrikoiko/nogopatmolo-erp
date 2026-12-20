@@ -17,7 +17,10 @@ function e($v): string
 
 function rupiah($n): string
 {
-    return 'Rp ' . number_format((float)$n, 0, ',', '.');
+    $n = (float)$n;
+    // Tampilkan sen hanya bila nilainya memang desimal, jangan dibulatkan diam-diam.
+    $desimal = abs($n - round($n)) > 0.000001 ? 2 : 0;
+    return 'Rp ' . number_format($n, $desimal, ',', '.');
 }
 
 function tanggal(?string $d): string
@@ -57,7 +60,26 @@ function input_num(string $key, float $default = 0): float
 {
     $v = input($key);
     if ($v === null || $v === '') return $default;
-    return (float)str_replace(['.', ','], ['', '.'], $v);
+    $v = preg_replace('/\s+/', '', $v);
+    $koma = strrpos($v, ',');
+    $titik = strrpos($v, '.');
+    if ($koma !== false && $titik !== false) {
+        // Kedua pemisah muncul: yang paling belakang adalah pemisah desimal.
+        $desimal = $koma > $titik ? ',' : '.';
+        $ribuan = $desimal === ',' ? '.' : ',';
+        $v = str_replace([$ribuan, $desimal], ['', '.'], $v);
+    } else {
+        $v = str_replace(',', '.', $v);
+    }
+    return is_numeric($v) ? (float)$v : $default;
+}
+
+/** Nomor telepon: 8-15 digit, boleh diawali + dan memakai spasi, -, atau tanda kurung. */
+function telepon_valid(string $v): bool
+{
+    $digit = preg_replace('/\D+/', '', $v);
+    return preg_match('/^(?:\+?[0-9]|\([0-9])[0-9 ()\-]*$/', $v) === 1
+        && strlen($digit) >= 8 && strlen($digit) <= 15;
 }
 
 // ---------------------------------------------------------------- flash

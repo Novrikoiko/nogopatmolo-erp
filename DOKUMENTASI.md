@@ -124,6 +124,10 @@ Keterangan: C = Create, R = Read, U = Update, D = Delete.
 - Transisi status proyek tidak boleh melompat (Berjalan butuh RAB disetujui, Ditagih butuh invoice)
 - Data yang masih dirujuk tabel lain tidak bisa dihapus
 - Setiap form POST memakai token CSRF
+- Nomor telepon customer dan pemasok wajib 8-15 digit; hanya angka, spasi, `+`,
+  tanda hubung, dan tanda kurung yang diterima
+- Jumlah dan nominal menerima angka desimal (koma atau titik), disimpan hingga
+  dua angka di belakang koma, dan tidak dibulatkan diam-diam saat ditampilkan
 
 ---
 
@@ -225,6 +229,12 @@ Semua akun demo memakai password **`nogopatmolo`**.
 Buka menu **Cek Sistem**. Halaman ini memeriksa koneksi, kelengkapan tabel,
 akun, dan konsistensi data (stok negatif, HPP ganda, invoice atas HPP Draft,
 kesesuaian angka HPP dengan transaksi). Semua baris harus berstatus **OK**.
+
+Untuk memeriksa revisi Fase 5 (format angka desimal dan validasi telepon), jalankan:
+
+```
+php tests/cek_revisi.php
+```
 
 ### Troubleshooting
 
