@@ -6,7 +6,6 @@ require_role('gudang');
 $pdo    = db();
 $action = input('action', 'list');
 
-// ------------------------------------------------------ barang keluar
 if ($action === 'keluar' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     require_post();
     csrf_check();
@@ -27,7 +26,6 @@ if ($action === 'keluar' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     try {
         $pdo->beginTransaction();
 
-        // Item repair list harus material, bukan jasa.
         $st = $pdo->prepare(
             'SELECT d.*, m.nama_material, m.satuan, m.harga_satuan_terkini
                FROM detail_repair_list d JOIN material m ON m.id_material = d.id_material
@@ -37,8 +35,6 @@ if ($action === 'keluar' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $item = $st->fetch();
         if (!$item) throw new RuntimeException('Item tidak ditemukan atau item tersebut bukan material.');
 
-        // Sisa permintaan = jumlah diminta - yang sudah keluar untuk item ini.
-        // Tanpa batas ini, HPP bisa menggelembung karena harga ikut harga tercatat.
         $st = $pdo->prepare(
             'SELECT COALESCE(SUM(t.jumlah), 0)
                FROM barang_keluar bk
@@ -64,7 +60,6 @@ if ($action === 'keluar' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             ));
         }
 
-        // Kunci baris stok supaya dua permintaan bersamaan tidak oversell.
         $st = $pdo->prepare('SELECT jumlah_stok FROM persediaan WHERE id_material = ? FOR UPDATE');
         $st->execute([$item['id_material']]);
         $stok = $st->fetchColumn();
@@ -98,7 +93,6 @@ if ($action === 'keluar' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     redirect(self_url() . '?action=keluar');
 }
 
-// -------------------------------------------------- penyesuaian stok
 if ($action === 'adjust' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     require_post();
     csrf_check();
@@ -131,10 +125,8 @@ if ($action === 'adjust' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     redirect(self_url());
 }
 
-// ---------------------------------------------------------- form keluar
 if ($action === 'keluar') {
-    // Hanya item material pada repair list yang disetujui, dan yang sisanya
-    // masih > 0. Sisa = jumlah_diminta - total yang sudah keluar.
+
     $items = $pdo->query(
         "SELECT d.id_repair_list, d.no_item, m.nama_material, m.satuan,
                 p.nama_kapal, d.jumlah_diminta,
@@ -158,7 +150,7 @@ if ($action === 'keluar') {
     $adaSisa = 0;
     foreach ($items as $it) {
         $sisa = (float)$it['jumlah_diminta'] - (float)$it['sudah_keluar'];
-        if ($sisa <= 0) continue;   // sudah terpenuhi, jangan ditawarkan
+        if ($sisa <= 0) continue;
         $adaSisa++;
         $opts[$it['id_repair_list'] . ':' . $it['no_item']] =
             $it['nama_kapal'] . ' · RL#' . $it['id_repair_list'] . ' item ' . $it['no_item']
@@ -222,7 +214,6 @@ if ($action === 'keluar') {
     exit;
 }
 
-// ------------------------------------------------------- form penyesuaian
 if ($action === 'adjust') {
     $materials = options_from('SELECT id_material, nama_material FROM material ORDER BY nama_material', 'id_material', 'nama_material');
 
@@ -263,7 +254,6 @@ if ($action === 'adjust') {
     exit;
 }
 
-// ------------------------------------------------------------------ daftar
 $stok = $pdo->query(
     'SELECT ps.*, m.nama_material, m.satuan, m.harga_satuan_terkini
        FROM persediaan ps JOIN material m ON m.id_material = ps.id_material

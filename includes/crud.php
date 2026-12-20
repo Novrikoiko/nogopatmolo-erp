@@ -1,14 +1,4 @@
 <?php
-/**
- * Mesin CRUD sederhana untuk tabel master.
- * Satu halaman cukup mendefinisikan $cfg lalu memanggil crud_run($cfg).
- *
- * Kunci konfigurasi:
- *   table, pk, title, order, list[], fields[]
- *   list  : ['kolom', 'Label', 'num'|'badge'|null, 'fmt'=>fn|'rupiah'|'tanggal']
- *   fields: ['name','label','type','required','options'=>[val=>label],'hint','step','min']
- */
-
 function crud_column_value(array $row, array $col)
 {
     $v = $row[$col[0]] ?? null;
@@ -44,7 +34,7 @@ function crud_input_html(array $f, $value): string
     }
 
     if ($type === 'satuan') {
-        // Dropdown satuan + opsi "lain" untuk nilai di luar daftar.
+
         $list   = $f['list'] ?? SATUAN_MATERIAL;
         $known  = in_array($val, $list, true);
         $lainId = 'lain_' . $name;
@@ -83,10 +73,6 @@ function crud_input_html(array $f, $value): string
         . ' value="' . e($val) . '"' . $req . $extra . '>';
 }
 
-/**
- * Jalankan siklus CRUD dan cetak halaman.
- * @return never
- */
 function crud_run(array $cfg): never
 {
     $pdo   = db();
@@ -97,7 +83,6 @@ function crud_run(array $cfg): never
     $action = input('action', 'list');
     $id     = input_int('id');
 
-    // ---------------------------------------------------------- simpan
     if ($action === 'save') {
         require_post();
         csrf_check();
@@ -108,7 +93,6 @@ function crud_run(array $cfg): never
             $name = $f['name'];
             $type = $f['type'] ?? 'text';
 
-            // Satuan: dropdown + input "lain". Nilai "lain" diambil dari kolom teks.
             if ($type === 'satuan') {
                 $raw = input($name, '');
                 if ($raw === '__lain__') {
@@ -178,7 +162,6 @@ function crud_run(array $cfg): never
         redirect(self_url());
     }
 
-    // --------------------------------------------------------- hapus
     if ($action === 'delete') {
         require_post();
         csrf_check();
@@ -194,7 +177,6 @@ function crud_run(array $cfg): never
         redirect(self_url());
     }
 
-    // --------------------------------------------------- form tambah/edit
     if ($action === 'new' || $action === 'edit') {
         $row = [];
         if ($action === 'edit' && $id) {
@@ -240,7 +222,6 @@ function crud_run(array $cfg): never
         exit;
     }
 
-    // ---------------------------------------------------------- daftar
     $sql = $cfg['list_query'] ?? "SELECT * FROM $table ORDER BY " . ($cfg['order'] ?? $pk);
     $rows = $pdo->query($sql)->fetchAll();
 

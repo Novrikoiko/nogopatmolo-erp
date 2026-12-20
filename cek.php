@@ -4,7 +4,6 @@ require_login();
 
 $checks = [];
 
-// 1. Koneksi + versi
 try {
     $v = db()->query('SHOW server_version')->fetchColumn();
     $checks[] = ['Koneksi PostgreSQL', true, 'versi ' . $v];
@@ -12,7 +11,6 @@ try {
     $checks[] = ['Koneksi PostgreSQL', false, $e->getMessage()];
 }
 
-// 2. Tabel wajib ada
 $wajib = ['pengguna', 'staf', 'customer', 'pemasok', 'material', 'jasa_pekerjaan',
           'persediaan', 'proyek', 'riwayat_status_proyek', 'repair_list',
           'repair_list_utama', 'repair_list_tambahan', 'detail_repair_list',
@@ -23,11 +21,9 @@ $ada = db()->query("SELECT table_name FROM information_schema.tables WHERE table
 $hilang = array_diff($wajib, $ada);
 $checks[] = ['Tabel lengkap', !$hilang, $hilang ? 'hilang: ' . implode(', ', $hilang) : count($wajib) . ' tabel'];
 
-// 3. Akun login
 $n = (int)db()->query('SELECT COUNT(*) FROM pengguna WHERE aktif')->fetchColumn();
 $checks[] = ['Akun login aktif', $n > 0, $n . ' akun'];
 
-// 4. Data contoh
 $dataCek = ['customer', 'material', 'proyek', 'hpp', 'invoice'];
 $kosong = [];
 foreach ($dataCek as $t) {
@@ -35,25 +31,21 @@ foreach ($dataCek as $t) {
 }
 $checks[] = ['Data contoh terisi', !$kosong, $kosong ? 'kosong: ' . implode(', ', $kosong) . ' (jalankan sql/02_seed.sql)' : 'ok'];
 
-// 5. Stok tidak minus
 $minus = (int)db()->query('SELECT COUNT(*) FROM persediaan WHERE jumlah_stok < 0')->fetchColumn();
 $checks[] = ['Tidak ada stok negatif', $minus === 0, $minus ? "$minus baris negatif" : 'ok'];
 
-// 6. Satu HPP Final per proyek
 $dobel = (int)db()->query(
     "SELECT COUNT(*) FROM (SELECT id_proyek FROM hpp WHERE status_hpp='Final'
       GROUP BY id_proyek HAVING COUNT(*) > 1) x"
 )->fetchColumn();
 $checks[] = ['Maksimal 1 HPP Final / proyek', $dobel === 0, $dobel ? "$dobel proyek bermasalah" : 'ok'];
 
-// 7. Invoice hanya merujuk HPP Final
 $draft = (int)db()->query(
     "SELECT COUNT(*) FROM invoice i JOIN hpp h ON h.id_proyek=i.id_proyek AND h.versi=i.versi_hpp
       WHERE h.status_hpp <> 'Final'"
 )->fetchColumn();
 $checks[] = ['Semua invoice merujuk HPP Final', $draft === 0, $draft ? "$draft invoice bermasalah" : 'ok'];
 
-// 8. HPP konsisten dengan transaksi
 $selisih = 0;
 foreach (db()->query("SELECT DISTINCT id_proyek FROM hpp") as $p) {
     $id = (int)$p['id_proyek'];

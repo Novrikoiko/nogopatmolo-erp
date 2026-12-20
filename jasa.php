@@ -7,7 +7,6 @@ $pdo    = db();
 $action = input('action', 'list');
 $id     = input_int('id');
 
-// -------------------------------------------------------------- simpan
 if ($action === 'save') {
     require_post();
     csrf_check();
@@ -54,7 +53,6 @@ if ($action === 'save') {
     redirect(self_url());
 }
 
-// --------------------------------------------------------------- hapus
 if ($action === 'delete') {
     require_post();
     csrf_check();
@@ -68,7 +66,6 @@ if ($action === 'delete') {
     redirect(self_url());
 }
 
-// -------------------------------------------------------- form tambah/edit
 if ($action === 'new' || $action === 'edit') {
     $row = ['tgl_pekerjaan' => date('Y-m-d')];
     if ($action === 'edit' && $id) {
@@ -143,7 +140,6 @@ if ($action === 'new' || $action === 'edit') {
     exit;
 }
 
-// ----------------------------------------------------------------- daftar
 $rows = $pdo->query(
     'SELECT pj.*, p.nama_kapal, j.nama_jasa, j.satuan,
             (pj.volume * pj.tarif_aktual) AS subtotal

@@ -7,7 +7,6 @@ $pdo    = db();
 $action = input('action', 'list');
 $id     = input_int('id');
 
-/** Kembalikan status repair list ke Menunggu bila sebelumnya sudah diputuskan. */
 function rl_reset_persetujuan(int $idRl): void
 {
     db()->prepare("UPDATE repair_list SET status_persetujuan = 'Menunggu'
@@ -15,7 +14,6 @@ function rl_reset_persetujuan(int $idRl): void
         ->execute([$idRl]);
 }
 
-/** Total barang keluar (dalam satuan material) untuk satu repair list. */
 function rl_total_keluar(int $idRl): int
 {
     $st = db()->prepare('SELECT COUNT(*) FROM barang_keluar WHERE id_repair_list = ?');
@@ -23,7 +21,6 @@ function rl_total_keluar(int $idRl): int
     return (int)$st->fetchColumn();
 }
 
-// ------------------------------------------------------- simpan header RL
 if ($action === 'save') {
     require_post();
     csrf_check();
@@ -31,7 +28,7 @@ if ($action === 'save') {
     $idProyek = input_int('id_proyek');
     $tgl      = input('tgl_dibuat', date('Y-m-d'));
     $nomorRab = input('nomor_rab');
-    $tipe     = input('tipe', 'utama');   // utama | tambahan
+    $tipe     = input('tipe', 'utama');
     $alasan   = input('alasan_tambahan');
 
     $errors = [];
@@ -47,8 +44,7 @@ if ($action === 'save') {
     try {
         $pdo->beginTransaction();
         if ($id) {
-            // Status persetujuan tidak lagi diambil dari form; ia hanya berubah
-            // lewat aksi approve/reject, atau kembali ke Menunggu bila isinya diubah.
+
             $pdo->prepare('UPDATE repair_list SET tgl_dibuat=?, id_proyek=? WHERE id_repair_list=?')
                 ->execute([$tgl, $idProyek, $id]);
             if ($tipe === 'utama') {
@@ -93,7 +89,6 @@ if ($action === 'save') {
     }
 }
 
-// ------------------------------------------------- setujui / tolak (manajer)
 if ($action === 'approve' || $action === 'reject') {
     require_post();
     csrf_check();
@@ -117,8 +112,7 @@ if ($action === 'approve' || $action === 'reject') {
                 ->execute([$id]);
             flash('Repair list disetujui.');
         } else {
-            // Peringatan, bukan larangan: manajer tetap berwenang mencabut
-            // persetujuan, tapi harus tahu stoknya tidak ikut kembali.
+
             $pdo->prepare("UPDATE repair_list SET status_persetujuan = 'Ditolak' WHERE id_repair_list = ?")
                 ->execute([$id]);
             $keluar = rl_total_keluar($id);
@@ -135,7 +129,6 @@ if ($action === 'approve' || $action === 'reject') {
     redirect(self_url() . '?action=detail&id=' . $id);
 }
 
-// --------------------------------------------------------- tambah/edit item
 if ($action === 'save_item') {
     require_post();
     csrf_check();
@@ -181,12 +174,11 @@ if ($action === 'save_item') {
     } catch (PDOException $ex) {
         flash('Gagal menyimpan item: ' . $ex->getMessage(), 'error');
     }
-    // Perubahan item membatalkan persetujuan sebelumnya.
+
     rl_reset_persetujuan($rl);
     redirect(self_url() . '?action=detail&id=' . $rl);
 }
 
-// ------------------------------------------------------------- hapus item
 if ($action === 'delete_item') {
     require_post();
     csrf_check();
@@ -205,7 +197,6 @@ if ($action === 'delete_item') {
     redirect(self_url() . '?action=detail&id=' . $rl);
 }
 
-// ------------------------------------------------------------ hapus header
 if ($action === 'delete') {
     require_post();
     csrf_check();
@@ -220,7 +211,6 @@ if ($action === 'delete') {
     redirect(self_url());
 }
 
-// ------------------------------------------------------------------ detail
 if ($action === 'detail' && $id) {
     $st = $pdo->prepare(
         'SELECT r.*, p.nama_kapal, u.nomor_rab, t.alasan_tambahan
@@ -406,7 +396,6 @@ if ($action === 'detail' && $id) {
     exit;
 }
 
-// ------------------------------------------------------------- form header
 if ($action === 'new' || $action === 'edit') {
     $row = ['tgl_dibuat' => date('Y-m-d'), 'id_proyek' => input_int('proyek')];
     $tipe = 'utama';
@@ -485,7 +474,6 @@ if ($action === 'new' || $action === 'edit') {
     exit;
 }
 
-// ------------------------------------------------------------------- daftar
 $rows = $pdo->query(
     "SELECT r.*, p.nama_kapal, u.nomor_rab, t.alasan_tambahan,
             (SELECT COUNT(*) FROM detail_repair_list d WHERE d.id_repair_list = r.id_repair_list) AS jumlah_item

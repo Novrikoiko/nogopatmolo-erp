@@ -1,4 +1,4 @@
-    </div><!-- /.content -->
+    </div>
   </main>
 </div>
 <script>
@@ -9,7 +9,6 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  // Konfirmasi untuk aksi hapus.
   document.querySelectorAll('form[data-confirm]').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
       if (!confirm(f.dataset.confirm)) ev.preventDefault();

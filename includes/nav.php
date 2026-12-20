@@ -1,11 +1,4 @@
 <?php
-/**
- * Peta menu + izin akses. Satu-satunya sumber kebenaran.
- * Sidebar dan tombol lintas-halaman membaca daftar ini, jadi tidak mungkin
- * ada tautan ke halaman yang akan menolak role tersebut.
- *
- * Format: [file, label, ikon, role yang boleh]. 'manajer' selalu boleh.
- */
 function nav_groups(): array
 {
     return [
@@ -39,7 +32,6 @@ function nav_groups(): array
     ];
 }
 
-/** Role yang boleh membuka sebuah halaman, atau null bila tidak terdaftar. */
 function nav_roles(string $file): ?array
 {
     foreach (nav_groups() as $links) {
@@ -50,10 +42,9 @@ function nav_roles(string $file): ?array
     return null;
 }
 
-/** Boleh membuka halaman ini? Dipakai untuk menyembunyikan tautan. */
 function can_open(string $file): bool
 {
     $roles = nav_roles($file);
-    if ($roles === null || $roles === []) return true;   // [] = semua role
+    if ($roles === null || $roles === []) return true;
     return can(...$roles);
 }

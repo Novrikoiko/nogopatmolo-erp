@@ -5,11 +5,10 @@ require_role('akuntan');
 
 $pdo    = db();
 $action = input('action', 'list');
-$noInv  = input('id');                 // PK invoice = no_invoice (string)
+$noInv  = input('id');
 $JENIS  = ['DP', 'Termin', 'Pelunasan'];
 $BAYAR  = ['Belum Bayar', 'Sebagian', 'Lunas'];
 
-// --------------------------------------------------------------- simpan
 if ($action === 'save') {
     require_post();
     csrf_check();
@@ -38,7 +37,7 @@ if ($action === 'save') {
     }
 
     try {
-        // HPP yang dirujuk harus ada dan sudah Final.
+
         $cek = $pdo->prepare('SELECT status_hpp FROM hpp WHERE id_proyek=? AND versi=?');
         $cek->execute([$data['id_proyek'], $data['versi_hpp']]);
         $statusHpp = $cek->fetchColumn();
@@ -70,7 +69,6 @@ if ($action === 'save') {
     redirect(self_url());
 }
 
-// ---------------------------------------------------- ubah status bayar
 if ($action === 'bayar') {
     require_post();
     csrf_check();
@@ -84,7 +82,6 @@ if ($action === 'bayar') {
     redirect(self_url());
 }
 
-// ---------------------------------------------------------------- hapus
 if ($action === 'delete') {
     require_post();
     csrf_check();
@@ -93,7 +90,6 @@ if ($action === 'delete') {
     redirect(self_url());
 }
 
-// ---------------------------------------------------------- form tambah/edit
 if ($action === 'new' || $action === 'edit') {
     $row = [
         'tgl_terbit'   => date('Y-m-d'),
@@ -110,7 +106,6 @@ if ($action === 'new' || $action === 'edit') {
         $isEdit = true;
     }
 
-    // Pilihan HPP: hanya versi Final yang boleh ditagih.
     $hppOpts = ['' => '— pilih HPP final —'];
     $rows = $pdo->query(
         "SELECT h.id_proyek, h.versi, p.nama_kapal, h.total_hpp
@@ -199,7 +194,6 @@ if ($action === 'new' || $action === 'edit') {
     exit;
 }
 
-// ----------------------------------------------------------------- daftar
 $rows = $pdo->query(
     'SELECT i.*, p.nama_kapal, h.total_hpp, h.status_hpp,
             (SELECT COALESCE(SUM(nominal),0) FROM invoice x WHERE x.id_proyek = i.id_proyek AND x.status_bayar = \'Lunas\') AS total_lunas

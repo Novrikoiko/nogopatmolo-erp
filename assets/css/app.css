@@ -1,8 +1,3 @@
-/* =====================================================================
-   Nogopatmolo ERP — token & komponen
-   Palet mengikuti referensi Kovra (ember orange, dark/light, Urbanist).
-   ===================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -84,7 +79,6 @@ h1 { font-size: 26px; }
 h2 { font-size: 20px; }
 h3 { font-size: 16px; }
 
-/* ------------------------------------------------------------ layout */
 .app { display: flex; min-height: 100vh; }
 
 .sidebar {
@@ -167,7 +161,6 @@ h3 { font-size: 16px; }
 
 .content { padding: 24px 26px 48px; max-width: 1760px; width: 100%; }
 
-/* ------------------------------------------------------------- cards */
 .grid { display: grid; gap: 16px; }
 .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -193,7 +186,6 @@ h3 { font-size: 16px; }
 .section-head h2 { font-size: 16px; }
 .section-head__spacer { flex: 1; }
 
-/* ------------------------------------------------------------ tables */
 .table-wrap {
   background: var(--card);
   border: 1px solid var(--line);
@@ -213,7 +205,6 @@ tbody tr:hover { background: var(--card-2); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.actions { white-space: nowrap; text-align: right; }
 
-/* ------------------------------------------------------------ badges */
 .badge {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 9px; border-radius: 999px;
@@ -227,7 +218,6 @@ td.actions { white-space: nowrap; text-align: right; }
 .badge--warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
 .badge--accent { background: var(--accent-tint); color: var(--accent-text); border-color: transparent; }
 
-/* ----------------------------------------------------------- buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   padding: 9px 15px; border-radius: var(--radius-sm);
@@ -250,7 +240,6 @@ td.actions { white-space: nowrap; text-align: right; }
 .btn--sm { padding: 5px 10px; font-size: 12px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* ------------------------------------------------------------- forms */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field--full { grid-column: 1 / -1; }
@@ -283,7 +272,6 @@ select option { background: var(--card); color: var(--fg); }
   padding-top: 18px; border-top: 1px solid var(--line);
 }
 
-/* ------------------------------------------------------------ alerts */
 .alert {
   padding: 11px 14px; border-radius: var(--radius-sm);
   font-size: 13px; margin-bottom: 16px;
@@ -294,12 +282,10 @@ select option { background: var(--card); color: var(--fg); }
 .alert--info { background: var(--accent-tint); color: var(--accent-text); }
 .alert ul { margin: 6px 0 0; padding-left: 18px; }
 
-/* -------------------------------------------------------------- misc */
 .muted { color: var(--fg-3); }
 .empty { padding: 40px; text-align: center; color: var(--fg-3); font-size: 13.5px; }
 .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* ------------------------------------------------------------ login */
 .login-wrap {
   min-height: 100vh; display: grid; place-items: center;
   padding: 24px;
@@ -327,7 +313,6 @@ select option { background: var(--card); color: var(--fg); }
 }
 .login-hint code { color: var(--accent-text); }
 
-/* ---------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

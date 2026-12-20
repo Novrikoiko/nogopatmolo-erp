@@ -4,8 +4,6 @@ require_login();
 
 $pdo = db();
 
-// Kartu ringkasan hanya untuk modul yang boleh dibuka role ini,
-// supaya dashboard tidak menampilkan angka dari halaman yang terlarang.
 $cards = [];
 
 if (can_open('proyek.php')) {

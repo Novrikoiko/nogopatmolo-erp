@@ -3,7 +3,6 @@ require_once __DIR__ . '/includes/init.php';
 require_login();
 require_once __DIR__ . '/includes/crud.php';
 
-// Pilihan atasan: semua staf selain dirinya sendiri (dicek saat simpan).
 $atasan = ['' => '— tidak ada —'];
 foreach (db()->query('SELECT id_staf, nama FROM staf ORDER BY nama') as $s) {
     $atasan[$s['id_staf']] = $s['nama'];

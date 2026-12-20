@@ -1,5 +1,4 @@
 <?php
-// Pemeriksaan mandiri untuk revisi Fase 5: angka desimal dan nomor telepon.
 require __DIR__ . '/../includes/helpers.php';
 
 $gagal = 0;

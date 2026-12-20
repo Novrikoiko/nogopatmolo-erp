@@ -8,7 +8,6 @@ $action  = input('action', 'list');
 $id      = input_int('id');
 $STATUS  = ['Diminta', 'Berjalan', 'Selesai', 'Ditagih'];
 
-/** Catat perubahan status ke riwayat_status_proyek. */
 function catat_riwayat(int $idProyek, string $status): void
 {
     $st = db()->prepare(
@@ -18,7 +17,6 @@ function catat_riwayat(int $idProyek, string $status): void
     $st->execute([$idProyek, $status, $idProyek]);
 }
 
-// ------------------------------------------------------------------ simpan
 if ($action === 'save') {
     require_post();
     csrf_check();
@@ -44,7 +42,6 @@ if ($action === 'save') {
         redirect(self_url() . '?' . http_build_query(['action' => $id ? 'edit' : 'new', 'id' => $id]));
     }
 
-    // Transisi status tidak boleh melompat, dan dua transisi butuh syarat data.
     if ($id) {
         $cek = $pdo->prepare('SELECT status_proyek FROM proyek WHERE id_proyek = ?');
         $cek->execute([$id]);
@@ -113,7 +110,6 @@ if ($action === 'save') {
     redirect(self_url());
 }
 
-// ------------------------------------------------------------------ hapus
 if ($action === 'delete') {
     require_post();
     csrf_check();
@@ -128,7 +124,6 @@ if ($action === 'delete') {
     redirect(self_url());
 }
 
-// ------------------------------------------------------------------ detail
 if ($action === 'detail' && $id) {
     $st = $pdo->prepare(
         'SELECT p.*, c.nama_customer, s.nama AS marketing
@@ -245,7 +240,6 @@ if ($action === 'detail' && $id) {
     exit;
 }
 
-// ------------------------------------------------------------ form tambah/edit
 if ($action === 'new' || $action === 'edit') {
     $row = ['status_proyek' => 'Diminta', 'tgl_permintaan' => date('Y-m-d')];
     if ($action === 'edit' && $id) {
@@ -315,7 +309,6 @@ if ($action === 'new' || $action === 'edit') {
     exit;
 }
 
-// ------------------------------------------------------------------- daftar
 $rows = $pdo->query(
     "SELECT p.*, c.nama_customer, s.nama AS marketing,
             (SELECT COUNT(*) FROM repair_list r WHERE r.id_proyek = p.id_proyek) AS jumlah_rl

@@ -6,9 +6,7 @@ require_role('gudang', 'akuntan');
 $pdo     = db();
 $action  = input('action', 'list');
 $id      = input_int('id');
-// $STATUS dipakai untuk badge di tampilan; perubahan status lewat aksi terkunci.
 
-/** Kembalikan pembelian ke Diajukan bila isinya diubah setelah disetujui. */
 function pembelian_reset_persetujuan(int $idPembelian): void
 {
     db()->prepare("UPDATE pembelian SET status_pembelian = 'Diajukan', id_staf_penyetuju = NULL
@@ -16,13 +14,10 @@ function pembelian_reset_persetujuan(int $idPembelian): void
         ->execute([$idPembelian]);
 }
 
-// ------------------------------------------------------- simpan header
 if ($action === 'save') {
     require_post();
     csrf_check();
 
-    // Status dan penyetuju TIDAK diambil dari form; keduanya hanya berubah
-    // lewat aksi approve / order / cancel / receive yang terkunci per peran.
     $data = [
         'tgl_pembelian'   => input('tgl_pembelian', date('Y-m-d')),
         'id_pemasok'      => input_int('id_pemasok'),
@@ -79,7 +74,6 @@ if ($action === 'save') {
     redirect(self_url() . '?action=detail&id=' . $id);
 }
 
-// ---------------------------------------- setujui / batalkan (manajer saja)
 if ($action === 'approve' || $action === 'cancel') {
     require_post();
     csrf_check();
@@ -123,7 +117,6 @@ if ($action === 'approve' || $action === 'cancel') {
     redirect(self_url() . '?action=detail&id=' . $id);
 }
 
-// ------------------------------------------------- tandai dipesan (gudang)
 if ($action === 'order') {
     require_post();
     csrf_check();
@@ -143,7 +136,6 @@ if ($action === 'order') {
     redirect(self_url() . '?action=detail&id=' . $id);
 }
 
-// ---------------------------------------------------------- simpan item
 if ($action === 'save_item') {
     require_post();
     csrf_check();
@@ -177,7 +169,7 @@ if ($action === 'save_item') {
                            VALUES (?,?,?,?,?)')
                 ->execute([$pembelian, (int)$next->fetchColumn(), $jumlah, $harga, $material]);
         }
-        // total_nominal selalu diturunkan dari detail
+
         $pdo->prepare('UPDATE pembelian SET total_nominal =
                         (SELECT COALESCE(SUM(jumlah * harga_satuan),0) FROM detail_pembelian WHERE id_pembelian=?)
                         WHERE id_pembelian=?')->execute([$pembelian, $pembelian]);
@@ -191,7 +183,6 @@ if ($action === 'save_item') {
     redirect(self_url() . '?action=detail&id=' . $pembelian);
 }
 
-// ------------------------------------------------------------ hapus item
 if ($action === 'delete_item') {
     require_post();
     csrf_check();
@@ -213,7 +204,6 @@ if ($action === 'delete_item') {
     redirect(self_url() . '?action=detail&id=' . $pembelian);
 }
 
-// ------------------------------------------- terima barang (stok bertambah)
 if ($action === 'receive') {
     require_post();
     csrf_check();
@@ -228,7 +218,7 @@ if ($action === 'receive') {
         if (!$p) throw new RuntimeException('Pembelian tidak ditemukan.');
         if ($p['status_pembelian'] === 'Diterima') throw new RuntimeException('Pembelian ini sudah diterima.');
         if ($p['status_pembelian'] === 'Dibatalkan') throw new RuntimeException('Pembelian dibatalkan tidak bisa diterima.');
-        // Barang hanya boleh diterima setelah manajer menyetujui.
+
         if (!in_array($p['status_pembelian'], ['Disetujui', 'Dipesan'], true)) {
             throw new RuntimeException(
                 'Pembelian belum disetujui manajer (status: ' . $p['status_pembelian'] . '). Barang tidak bisa diterima.'
@@ -240,7 +230,7 @@ if ($action === 'receive') {
         $items = $items->fetchAll();
         if (!$items) throw new RuntimeException('Belum ada item untuk diterima.');
         $user   = current_user();
-        // no_hpb UNIQUE per baris transaksi, jadi tiap item dapat nomor sendiri.
+
         $noHpb  = 'HPB/' . date('Y') . '/' . str_pad((string)$id, 3, '0', STR_PAD_LEFT);
 
         foreach ($items as $it) {
@@ -256,7 +246,6 @@ if ($action === 'receive') {
             $pdo->prepare('INSERT INTO barang_masuk (id_transaksi, no_hpb, id_pembelian) VALUES (?,?,?)')
                 ->execute([$trxId, $noHpbItem, $id]);
 
-            // Tambah stok. Baris persediaan material ini harus sudah ada.
             $upd = $pdo->prepare('UPDATE persediaan SET jumlah_stok = jumlah_stok + ?, tgl_update = CURRENT_TIMESTAMP
                                    WHERE id_material = ?');
             $upd->execute([$it['jumlah'], $it['id_material']]);
@@ -266,7 +255,6 @@ if ($action === 'receive') {
                 );
             }
 
-            // Harga terkini material mengikuti pembelian terakhir.
             $pdo->prepare('UPDATE material SET harga_satuan_terkini = ? WHERE id_material = ?')
                 ->execute([$it['harga_satuan'], $it['id_material']]);
         }
@@ -280,7 +268,6 @@ if ($action === 'receive') {
     redirect(self_url() . '?action=detail&id=' . $id);
 }
 
-// ---------------------------------------------------------------- hapus
 if ($action === 'delete') {
     require_post();
     csrf_check();
@@ -295,7 +282,6 @@ if ($action === 'delete') {
     redirect(self_url());
 }
 
-// ---------------------------------------------------------------- detail
 if ($action === 'detail' && $id) {
     $st = $pdo->prepare(
         'SELECT b.*, ps.nama_pemasok, r.id_proyek, p.nama_kapal,
@@ -482,7 +468,6 @@ if ($action === 'detail' && $id) {
     exit;
 }
 
-// ------------------------------------------------------------ form header
 if ($action === 'new' || $action === 'edit') {
     $row = ['tgl_pembelian' => date('Y-m-d'), 'status_pembelian' => 'Diajukan'];
     if ($action === 'edit' && $id) {
@@ -555,7 +540,6 @@ if ($action === 'new' || $action === 'edit') {
     exit;
 }
 
-// ----------------------------------------------------------------- daftar
 $rows = $pdo->query(
     "SELECT b.*, ps.nama_pemasok, p.nama_kapal, sp.nama AS pemohon
        FROM pembelian b

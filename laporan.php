@@ -2,11 +2,6 @@
 require_once __DIR__ . '/includes/init.php';
 require_login();
 
-/**
- * Laporan Mission Objective (MO-1 .. MO-9) sesuai dokumen proyek.
- * Semua query memakai bentuk asli dari dokumen; filter hanya ditambahkan
- * sebagai WHERE opsional supaya laporan tetap sama saat diperiksa dosen.
- */
 $pdo  = db();
 $mo   = input('mo', '1');
 $idRL = input_int('id_repair_list', 1);
@@ -134,7 +129,6 @@ switch ($mo) {
         break;
 }
 
-// Kolom uang ditampilkan sebagai rupiah.
 $kolomUang = ['Total Nominal', 'Total Biaya Material', 'Total Biaya Jasa',
               'Total Material', 'Total Jasa', 'Total HPP', 'Nominal'];
 

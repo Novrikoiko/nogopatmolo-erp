@@ -1,7 +1,4 @@
 <?php
-// Autentikasi + otorisasi berbasis role.
-
-/** Pengguna yang sedang login, atau null. */
 function current_user(): ?array
 {
     return $_SESSION['user'] ?? null;
@@ -17,7 +14,6 @@ function is_logged_in(): bool
     return current_user() !== null;
 }
 
-/** Coba login. Mengembalikan pesan error, atau null bila berhasil. */
 function attempt_login(string $username, string $password): ?string
 {
     $st = db()->prepare(
@@ -44,7 +40,6 @@ function logout(): void
     session_regenerate_id(true);
 }
 
-/** Halaman ini hanya untuk pengguna yang sudah login. */
 function require_login(): void
 {
     if (!is_logged_in()) {
@@ -53,7 +48,6 @@ function require_login(): void
     }
 }
 
-/** Halaman ini hanya untuk role tertentu. Manajer selalu boleh. */
 function require_role(string ...$roles): void
 {
     require_login();

@@ -1,5 +1,4 @@
 <?php
-// Ikon inline SVG (stroke). Cukup satu fungsi supaya tidak perlu library ikon.
 function icon(string $name): string
 {
     $paths = [

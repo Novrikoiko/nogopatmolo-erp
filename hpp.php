@@ -8,11 +8,6 @@ $action = input('action', 'list');
 $id     = input_int('proyek');
 $versi  = input_int('versi');
 
-/**
- * Hitung ulang komponen HPP sebuah proyek dari data transaksi.
- * Material : barang_keluar → transaksi_barang (jumlah × harga_satuan_tercatat)
- * Jasa     : pemakaian_jasa (volume × tarif_aktual)
- */
 function hitung_komponen_hpp(int $idProyek): array
 {
     $pdo = db();
@@ -34,7 +29,6 @@ function hitung_komponen_hpp(int $idProyek): array
     return ['material' => $material, 'jasa' => $jasa, 'total' => $material + $jasa];
 }
 
-// ------------------------------------------------------ buat versi baru
 if ($action === 'generate') {
     require_post();
     csrf_check();
@@ -74,7 +68,6 @@ if ($action === 'generate') {
     }
 }
 
-// -------------------------------------------------------------- finalisasi
 if ($action === 'finalize') {
     require_post();
     csrf_check();
@@ -89,10 +82,8 @@ if ($action === 'finalize') {
         if (!$h) throw new RuntimeException('Versi HPP tidak ditemukan.');
         if ($h['status_hpp'] === 'Final') throw new RuntimeException('Versi ini sudah final.');
 
-        // Kunci versi lain proyek yang sama, supaya tidak ada dua "Final" aktif.
         $pdo->prepare("UPDATE hpp SET status_hpp = 'Draft' WHERE id_proyek = ? AND versi <> ?")->execute([$id, $versi]);
 
-        // Hitung ulang sekali lagi saat finalisasi agar angkanya mencerminkan data terkini.
         $h2 = hitung_komponen_hpp($id);
         $pdo->prepare("UPDATE hpp SET total_material=?, total_jasa=?, total_hpp=?, status_hpp='Final'
                         WHERE id_proyek=? AND versi=?")
@@ -107,7 +98,6 @@ if ($action === 'finalize') {
     redirect(self_url() . '?action=detail&proyek=' . $id . '&versi=' . $versi);
 }
 
-// ------------------------------------------------------- buka versi (detail)
 if ($action === 'detail' && $id && $versi) {
     $st = $pdo->prepare(
         'SELECT h.*, p.nama_kapal, s.nama AS akuntan
@@ -119,7 +109,6 @@ if ($action === 'detail' && $id && $versi) {
     $h = $st->fetch();
     if (!$h) { flash('HPP tidak ditemukan.', 'error'); redirect(self_url()); }
 
-    // Rincian material dari barang keluar proyek ini.
     $mat = $pdo->prepare(
         'SELECT m.nama_material, m.satuan, SUM(t.jumlah) AS qty,
                 AVG(t.harga_satuan_tercatat) AS harga,
@@ -251,7 +240,6 @@ if ($action === 'detail' && $id && $versi) {
     exit;
 }
 
-// ------------------------------------------------------------- form hitung
 if ($action === 'new') {
     $proyeks = options_from('SELECT id_proyek, nama_kapal FROM proyek ORDER BY id_proyek DESC', 'id_proyek', 'nama_kapal');
     $pilih = input_int('proyek');
@@ -288,7 +276,6 @@ if ($action === 'new') {
     exit;
 }
 
-// ----------------------------------------------------------------- daftar
 $rows = $pdo->query(
     'SELECT h.*, p.nama_kapal, s.nama AS akuntan,
             (SELECT COUNT(*) FROM invoice i WHERE i.id_proyek = h.id_proyek AND i.versi_hpp = h.versi) AS jumlah_invoice

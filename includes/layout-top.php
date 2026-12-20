@@ -1,9 +1,7 @@
 <?php
-// Layout pembuka. Set $page_title dan (opsional) $page_subtitle sebelum include.
 $u = current_user();
 $current = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
-// Sidebar mengikuti peta izin; grup kosong tidak ditampilkan.
 $nav = [];
 foreach (nav_groups() as $group => $links) {
     $visible = array_values(array_filter($links, fn($l) => can_open($l[0])));
@@ -18,7 +16,6 @@ foreach (nav_groups() as $group => $links) {
 <title><?= e($page_title ?? 'Dashboard') ?> · <?= APP_NAME ?></title>
 <link rel="stylesheet" href="<?= url('assets/css/app.css') ?>">
 <script>
-  // Terapkan tema tersimpan sebelum paint supaya tidak berkedip.
   try {
     var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
     if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;

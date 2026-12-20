@@ -1,8 +1,3 @@
--- =====================================================================
--- 01_auth.sql — Tabel login aplikasi (bukan bagian skema Fase 3)
--- Jalankan sekali: psql -U postgres -d nogopatmolo_data -f sql/01_auth.sql
--- =====================================================================
-
 CREATE TABLE IF NOT EXISTS public.pengguna (
     id_pengguna   serial PRIMARY KEY,
     id_staf       integer NOT NULL REFERENCES public.staf(id_staf) ON DELETE CASCADE,

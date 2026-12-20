@@ -1,8 +1,4 @@
 <?php
-/**
- * Halaman error sederhana yang tetap memakai tema aplikasi.
- * Dipanggil dari require_role() dan halaman lain saat akses ditolak.
- */
 function abort_page(int $code, string $judul, string $pesan): never
 {
     http_response_code($code);
